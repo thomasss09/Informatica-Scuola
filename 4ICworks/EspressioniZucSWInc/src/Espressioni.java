@@ -7,8 +7,13 @@ public class Espressioni {
         Pila<Character> p = new Pila<>();
         Coda<Character> c = new Coda<>();
 
-        if()
-        return true;
+       for (int i = 0; i < s.length() ; i++) {
+        char si = s.charAt(i);
+        if(si == '{' || si == '[' || si == '('){
+
+        }
+       }
+       return true;
     }
 
 
