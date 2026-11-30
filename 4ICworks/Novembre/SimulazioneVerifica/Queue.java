@@ -1,4 +1,4 @@
-public class Queue<T> { // pila push peek pop
+public class Queue<T> { // pila ==> push - peek - pop
     private LinkedList<T> queue;
 
     public Queue() {

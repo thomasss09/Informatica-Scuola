@@ -1,4 +1,4 @@
-public class Stack<T> { // coda enqueeu dequeue is empty
+public class Stack<T> { // coda ==> enqueue - dequeue - is empty
     private LinkedList<T> stack;
 
     public Stack() {

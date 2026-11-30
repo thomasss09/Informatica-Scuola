@@ -1,4 +1,3 @@
-
 public class LinkedList<T> {
     private class Nodo {
         private final T dato;
@@ -81,7 +80,7 @@ public class LinkedList<T> {
 
     public T get(int pos) {
         Nodo scan = this.head;
-        l = this.length();
+        int l = this.length();
         if (pos < 0 || pos >= l) {
             throw new IllegalArgumentException("posizione fuori dalla lista");
         } else {
