@@ -24,4 +24,7 @@ public class Coda1<T> {
         this.coda.remove(0);
         return element;
     }
+    public static void main(String[] args) {
+        
+    }
 }

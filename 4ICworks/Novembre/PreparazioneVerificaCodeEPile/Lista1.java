@@ -2,17 +2,19 @@
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+// lista ha la classe nodo il costruttore lista , metodi : length , remove , get insert , add ,e l'ovveride dell'iteratore e get e set
+// nodo ha 2 costruttori uno per nodo finale e l'altro per il resto dei nodi
 class Lista1<T> implements Iterable<T> {
     class Nodo {
         private final T data;
         private Nodo next;
 
-        public Nodo(T data) {
+        public Nodo(T data) { // costruttore 1 per nodo finale 
             this.data = data;
             this.next = null;
         }
 
-        public Nodo(T data, Nodo next) {
+        public Nodo(T data, Nodo next) { // costruttore 2 per nodi 
             this.data = data;
             this.next = next;
         }
@@ -36,7 +38,7 @@ class Lista1<T> implements Iterable<T> {
         this.head = null;
     }
 
-    public int length() {
+    public int length() { // metodo lunghezza 
         Nodo scan = this.head;
         int i = 0;
         while (scan != null) {
@@ -46,7 +48,7 @@ class Lista1<T> implements Iterable<T> {
         return i;
     }
 
-    public T get(int p) {
+    public T get(int p) {  // ritorna l'elemento alla posizione data 
         int l = this.length();
         if (p < 0 || p >= l) {
             throw new IndexOutOfBoundsException("Posizione " + p + " fuori dai limiti");
@@ -60,7 +62,7 @@ class Lista1<T> implements Iterable<T> {
         }
     }
 
-    public void insert(T element, int p) {
+    public void insert(T element, int p) { // aggiunge elemwnto alla posizione desiderata
         int l = this.length();
         if (p < 0 || p > l) {
             throw new IndexOutOfBoundsException("Posizione " + p + " fuori dai limiti");
@@ -76,11 +78,11 @@ class Lista1<T> implements Iterable<T> {
         }
     }
 
-    public void add(T element) {
+    public void add(T element) {  //aggiunge elemento alla fine 
         this.insert(element, this.length());
     }
 
-    public void remove(int p) {
+    public void remove(int p) { // rimuove un elemento dalla lista alla posizione richiesta
         int l = this.length();
         if (p < 0 || p >= l) {
             throw new IndexOutOfBoundsException("Posizione " + p + " fuori dai limiti");
