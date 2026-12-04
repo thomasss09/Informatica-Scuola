@@ -4,12 +4,14 @@ public class Cerchio implements Forma {
     private double raggio;
     private char carattere; // da stampare
     // TODO completa implementando il costruttore e i metodi di "Forma"
+
     public Cerchio(double centroX, double centroY, double raggio, char carattere) {
         this.centroX = centroX;
         this.centroY = centroY;
         this.raggio = raggio;
         this.carattere = carattere = #;
     }
+
     @Override(x-cx)² + (y - cy)²
     public boolean contiene(double x, double y) { // condizione che scrive prof if vera true
 		cs = cx+x;
@@ -21,7 +23,7 @@ public class Cerchio implements Forma {
 else
         return false;
     }
-    
+
     @Override
     public char getCarattere(char carattere) { // return carattere
         return carattere;

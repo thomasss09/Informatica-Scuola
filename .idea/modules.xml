@@ -3,6 +3,9 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/Informatica-Scuola.iml" filepath="$PROJECT_DIR$/.idea/Informatica-Scuola.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Moto.iml" filepath="$PROJECT_DIR$/.idea/modules/Moto.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Moto.main.iml" filepath="$PROJECT_DIR$/.idea/modules/Moto.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Moto.test.iml" filepath="$PROJECT_DIR$/.idea/modules/Moto.test.iml" />
     </modules>
   </component>
 </project>
