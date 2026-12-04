@@ -47,6 +47,7 @@ public class PilaAutonoma<T> {
 
     // Rimuove l'elemento in cima
     public T pop() {
+        Nodo top = this.head;
         if (top == null) {
             return null;
         }
