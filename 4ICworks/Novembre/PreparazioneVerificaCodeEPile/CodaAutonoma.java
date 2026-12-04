@@ -2,7 +2,7 @@
 public class CodaAutonoma {
     
     private class Nodo {
-        String dato;
+        T dato;
         Nodo next;
 
         public Nodo(String dato) {

@@ -1,33 +1,57 @@
 
-public class PilaAutonoma {
+public class PilaAutonoma<T> {
 
     private class Nodo {
-        String dato;
+        T dato;
         Nodo next;
 
-        public Nodo(String dato) {
+        public Nodo(T dato) {
             this.dato = dato;
             this.next = null;
         }
+
+        public Nodo(T dato , Nodo next){
+            this.dato = dato;
+            this.next = next;
+        }
+
+        public T getDato() {
+            return dato;
+        }
+
+        public void setDato(T dato) {
+            this.dato = dato;
+        }
+
+        public Nodo getNext() {
+            return next;
+        }
+
+        public void setNext(Nodo next) {
+            this.next = next;
+        }
+        
     }
 
-    Nodo top;
+    Nodo head;
 
     // Inserisce un elemento in cima
-    public void push(String dato) {
+    public void push(T dato ) throws IllegalAccessException {
+        if(dato == null){
+            throw new IllegalAccessException("CIAO");
+        }
         Nodo nuovo = new Nodo(dato);
-
-        nuovo.next = top;
-        top = nuovo;
+        nuovo.next = this.head;
+        this.head = nuovo;
     }
 
     // Rimuove l'elemento in cima
-    public String pop() {
+    public T pop() {
         if (top == null) {
             return null;
         }
 
-        String dato = top.dato;
+        T dato = top.dato;
         top = top.next;
 
         return dato;
@@ -35,7 +59,7 @@ public class PilaAutonoma {
 
     // Controlla se la pila è vuota
     public boolean isEmpty() {
-        return top == null;
+        return this.head == null;
     }
 
     public static void main(String[] args) {
