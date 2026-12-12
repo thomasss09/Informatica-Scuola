@@ -6,6 +6,11 @@ public class RegistroOperazioni {
     private AtomicLong contatotore;
     private ConcurrentLinkedQueue<String> operazioniRegistrate;
 
+    
+    public RegistroOperazioni() {
+      
+    }
+
     public synchronized void registra() {
         contatotore.incrementAndGet(); // incrementa il contatore in maniera atomica come richiesto dal file 
         operazioniRegistrate.add("Operazione registrata"); // aggiunge una stringa alla lista in maniera thread-safe come richiesto dal file

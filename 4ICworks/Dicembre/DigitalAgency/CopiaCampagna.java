@@ -16,4 +16,54 @@ public final class CopiaCampagna {
         this.stato = stato;
     }
 
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public long getBudgetCentesimi() {
+        return budgetCentesimi;
+    }
+
+    public void setBudgetCentesimi(long budgetCentesimi) {
+        this.budgetCentesimi = budgetCentesimi;
+    }
+
+    public long getVisualizzazioni() {
+        return visualizzazioni;
+    }
+
+    public void setVisualizzazioni(long visualizzazioni) {
+        this.visualizzazioni = visualizzazioni;
+    }
+
+    public long getClick() {
+        return click;
+    }
+
+    public void setClick(long click) {
+        this.click = click;
+    }
+
+    public long getConversioni() {
+        return conversioni;
+    }
+
+    public void setConversioni(long conversioni) {
+        this.conversioni = conversioni;
+    }
+
+    public StatoCampagna getStato() {
+        return stato;
+    }
+
+    public void setStato(StatoCampagna stato) {
+        this.stato = stato;
+    }
+
+    
+
 }
