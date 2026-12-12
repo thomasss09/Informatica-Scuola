@@ -23,7 +23,6 @@ public class Main {
         }
         
         System.out.println(
-                "Numero campagne: " + piattaforma.totale()
-        );
+                "Numero campagne: " + piattaforma.totale());
     }
 }
