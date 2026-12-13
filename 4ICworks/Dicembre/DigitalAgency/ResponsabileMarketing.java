@@ -3,7 +3,8 @@ import java.util.Random;
 public class ResponsabileMarketing extends Attore {
     protected void eseguiOperazione(Campagna c) {
         try {
-            int e = (int) new Random(3);
+            Random r = new Random();
+            int e = r.nextInt(3) + 1; // genera un numero casuale tra 1 e 3
             switch (e) {
                 case 1:
                     c.spendi(10000);

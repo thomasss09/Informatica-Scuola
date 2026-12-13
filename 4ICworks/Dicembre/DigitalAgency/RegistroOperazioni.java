@@ -3,8 +3,8 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.atomic.AtomicLong;
  
 public class RegistroOperazioni {
-    private AtomicLong contatotore;
-    private ConcurrentLinkedQueue<String> operazioniRegistrate;
+    private AtomicLong contatotore = new AtomicLong(0); // contatore atomico per il numero totale di operazioni registrate
+    private ConcurrentLinkedQueue<String> operazioniRegistrate = new ConcurrentLinkedQueue<>(); // lista thread-safe per le operazioni registrate
 
     
     public RegistroOperazioni() {

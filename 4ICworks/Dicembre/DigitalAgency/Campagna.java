@@ -20,6 +20,7 @@ public class Campagna {
         this.conversioni = 0;
         this.stato = StatoCampagna.ATTIVA;
     }
+    
 
     public CopiaCampagna leggiStato() { // read lock
 
@@ -37,7 +38,7 @@ public class Campagna {
         }
     }
 
-    public void registraVisualizzazioni(int n) { // write lock
+    public void registraVisualizzazioni(long n) { // write lock
 
         lock.writeLock().lock();
 
@@ -55,7 +56,7 @@ public class Campagna {
         }
     }
 
-    public void registraClick(int n) { // write lock
+    public void registraClick(long n) { // write lock
 
         lock.writeLock().lock();
 
@@ -73,7 +74,7 @@ public class Campagna {
         }
     }
 
-    public void registraConversioni(int n) { // write lock
+    public void registraConversioni(long n) { // write lock
 
         lock.writeLock().lock();
 
@@ -142,4 +143,65 @@ public class Campagna {
             lock.writeLock().unlock();
         }
     }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public long getBudgetCentesimi() {
+        return budgetCentesimi;
+    }
+
+    public void setBudgetCentesimi(long budgetCentesimi) {
+        this.budgetCentesimi = budgetCentesimi;
+    }
+
+    public long getVisualizzazioni() {
+        return visualizzazioni;
+    }
+
+    public void setVisualizzazioni(long visualizzazioni) {
+        this.visualizzazioni = visualizzazioni;
+    }
+
+    public long getClick() {
+        return click;
+    }
+
+    public void setClick(long click) {
+        this.click = click;
+    }
+
+    public long getConversioni() {
+        return conversioni;
+    }
+
+    public void setConversioni(long conversioni) {
+        this.conversioni = conversioni;
+    }
+
+    public StatoCampagna getStato() {
+        return stato;
+    }
+
+    public ReentrantReadWriteLock getLock() {
+        return lock;
+    }
+
+    public void setLock(ReentrantReadWriteLock lock) {
+        this.lock = lock;
+    }
+    
 }
