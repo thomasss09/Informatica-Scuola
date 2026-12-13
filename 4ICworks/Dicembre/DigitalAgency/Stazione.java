@@ -1,4 +1,4 @@
-public class Main {
+public class Stazione {
      static void main(String[] args) {
         Piattaforma piattaforma = new Piattaforma();
         
