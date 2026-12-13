@@ -6,7 +6,7 @@ public class Stazione {
         Thread[] attori = new Thread[85];
         int indice = 0;
 
-        for (int i = 0; i <= 40; i++) {  // 40 account manager
+        for (int i = 0; i < 40; i++) {  // 40 account manager
             attori[indice++] = new AccountManager(i, piattaforma, RG);
         }
         

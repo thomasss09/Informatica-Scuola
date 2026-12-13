@@ -1,4 +1,4 @@
-public class Stazione {
+public class Stazione1 {
     public static void main(String[] args) {
         Tabellone tab = new Tabellone("Nessun treno disponibile");
         Capostazione cp = new Capostazione("CAPOSTAZIONE1 ===> " , tab);

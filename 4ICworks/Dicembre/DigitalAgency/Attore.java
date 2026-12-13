@@ -1,24 +1,24 @@
-import java.util.Random;
-
-public abstract class Attore extends Thread{ 
+public abstract class Attore extends Thread { 
     protected int id;
     protected Piattaforma piattaforma;
     protected RegistroOperazioni registro;
-    protected Random random;
     
 
-    public Attore(int id, Piattaforma piattaforma, RegistroOperazioni registro, Random random) {
+    public Attore(int id, Piattaforma piattaforma, RegistroOperazioni registro) {
         this.id = id;
         this.piattaforma = piattaforma;
         this.registro = registro;
-        this.random = random;
     }
-    public void run(){
-        Campagna c = piattaforma.random();
 
-        if (c != null) {
-            eseguiOperazione(c);
+    public void run(){
+        Campagna campagna = piattaforma.random();
+        if (campagna == null) {
+            return; // nessuna campagna disponibile su cui operare
         }
+
+        eseguiOperazione(campagna);
+        registro.registra();
     }
+
     protected abstract void eseguiOperazione(Campagna c);
 }
