@@ -1,0 +1,36 @@
+Esercizio 3 – Biblioteca e catalogo dei libri
+
+In una biblioteca c'è un catalogo digitale contenente l'elenco dei libri disponibili. 4 bibliotecari consultano ripetutamente il catalogo, mentre 1 responsabile lo aggiorna periodicamente.
+
+Ogni bibliotecario consulta il catalogo 4 volte, con una pausa casuale tra 100 e 500 ms. Il responsabile aggiorna il catalogo 3 volte, una ogni 400 ms circa.
+
+Regole da rispettare
+
+- Più bibliotecari possono consultare il catalogo contemporaneamente, perché la consultazione non modifica i dati.
+- Mentre il responsabile aggiorna il catalogo, nessun bibliotecario può consultarlo.
+- Il responsabile può aggiornare il catalogo solo quando nessun bibliotecario lo sta consultando.
+
+Consegna
+
+1. Scrivere la classe Catalogo con i metodi:
+   - String consulta(String nome)
+   - void aggiorna(String nuovoCatalogo)
+   Proteggere l'accesso al catalogo utilizzando un ReentrantReadWriteLock.
+2. Una consultazione deve durare 250 ms, mentre un aggiornamento deve durare 350 ms (utilizzare Thread.sleep()).
+3. Durante la consultazione, stampare:
+   - Il nome del bibliotecario.
+   - Il contenuto del catalogo consultato.
+   - Il numero di bibliotecari che stanno consultando in quel momento.
+   Per contare i lettori attivi è possibile utilizzare un AtomicInteger.
+   Esempio:
+   text
+Bibliotecario2 consulta: Libri disponibili: 25 (lettori attivi: 3)
+4. Scrivere la classe Biblioteca con il main:
+   - Creare un oggetto Catalogo.
+   - Avviare i 5 thread (4 bibliotecari e 1 responsabile).
+   - Ogni bibliotecario deve effettuare 4 consultazioni.
+   - Il responsabile deve effettuare 3 aggiornamenti.
+   - Utilizzare join() per aspettare la fine di tutti i thread.
+   - Stampare Fine quando tutti i thread hanno terminato.
+
+Attenzione: non devi utilizzare synchronized, ma solamente ReentrantReadWriteLock per gestire la concorrenza.
