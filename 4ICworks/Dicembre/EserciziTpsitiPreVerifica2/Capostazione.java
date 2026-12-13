@@ -9,7 +9,7 @@ public class Capostazione extends Thread {
     public Capostazione(String nome , Tabellone tb) {
         super(nome);
         this.tb = tb;
-
+ 
     }
 
     @Override

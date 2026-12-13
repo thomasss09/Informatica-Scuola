@@ -9,7 +9,7 @@ public class Campagna {
     private long conversioni;
     private StatoCampagna stato;
     private ReentrantReadWriteLock lock = new ReentrantReadWriteLock(true);
-
+ 
     public Campagna(int id, String nome, long budgetCentesimi, long visualizzazioni, long click, long conversioni,
             StatoCampagna stato) {
         this.id = id;

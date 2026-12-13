@@ -7,7 +7,7 @@ public class Bancone {
     public Bancone(String[] arr) {
         this.arr = arr;
     }
-
+ 
     public synchronized void Metti(String pizza) throws InterruptedException {
 
         while (contatore == 4) {

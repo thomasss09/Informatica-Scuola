@@ -26,7 +26,7 @@ public class Viaggiatore extends Thread {
             }
 
             //System.out.println("pausa random per " + n + " ms");
-
+ 
         }
     }
 }

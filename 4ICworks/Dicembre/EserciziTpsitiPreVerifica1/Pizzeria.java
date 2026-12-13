@@ -10,7 +10,7 @@ public class Pizzeria {
         Fattorino f1 = new Fattorino("Fattorino1", banc);
         Fattorino f3 = new Fattorino("Fattorino3", banc);
         Fattorino f2 = new Fattorino("Fattorino2", banc);
-
+ 
         c1.start();
         c2.start();
         f1.start();

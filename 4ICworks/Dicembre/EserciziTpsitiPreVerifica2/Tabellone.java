@@ -22,7 +22,7 @@ public class Tabellone {
         lock.readLock().unlock();
     }
 }
-
+ 
     public void scrivi(String nuovo){ // write lock 
         lock.writeLock().lock();
 

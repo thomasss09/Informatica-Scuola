@@ -6,7 +6,7 @@ public class Fattorino extends Thread {
         super(nome);
         this.b = b;
     }
-
+ 
     @Override
     public void run() {
         try {

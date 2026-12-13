@@ -4,7 +4,7 @@ import java.util.List;
 public class Piattaforma {
     private List<Campagna> campagne;
         
-    
+     
     public Piattaforma() {
        List<Campagna> temp = new ArrayList<>();
        long budget = 500000 + random.nextInt(99999); // crea un budget random

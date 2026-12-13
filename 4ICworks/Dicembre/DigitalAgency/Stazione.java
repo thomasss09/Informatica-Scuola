@@ -17,7 +17,7 @@ public class Stazione {
         for (int i = 0; i < 15; i++) { // 15 responsabili marketing
             attori[indice++] = new ResponsabileMarketing(i, piattaforma, RG);
         }
-
+ 
         for (Thread thread : attori) {
             thread.start();
         }

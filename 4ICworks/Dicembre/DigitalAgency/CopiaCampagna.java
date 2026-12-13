@@ -5,7 +5,7 @@ public final class CopiaCampagna {
     private long click;
     private long conversioni;
     private StatoCampagna stato;
-
+ 
     public CopiaCampagna(int id, long budgetCentesimi, long visualizzazioni, long click, long conversioni,
             StatoCampagna stato) {
         this.id = id;

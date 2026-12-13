@@ -8,7 +8,7 @@ public class Stazione {
         Viaggiatore vg4 = new Viaggiatore("Viaggiatore4! ==> ", tab);
         Viaggiatore vg5 = new Viaggiatore("Viaggiatore5! ==> ", tab);
 
-        
+         
         vg1.start();
         vg2.start();
         cp.start();

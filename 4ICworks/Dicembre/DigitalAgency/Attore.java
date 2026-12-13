@@ -6,8 +6,6 @@ public abstract class Attore extends Thread{
     protected RegistroOperazioni registro;
     protected Random random;
     
-    
-    
 
     public Attore(int id, Piattaforma piattaforma, RegistroOperazioni registro, Random random) {
         this.id = id;
