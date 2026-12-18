@@ -1,4 +1,4 @@
-public final class CopiaCampagna {
+public final class CopiaCampagna extends Campagna  {
     private int id;
     private long budgetCentesimi;
     private long visualizzazioni;
@@ -8,6 +8,7 @@ public final class CopiaCampagna {
  
     public CopiaCampagna(int id, long budgetCentesimi, long visualizzazioni, long click, long conversioni,
             StatoCampagna stato) {
+        super(id, "", budgetCentesimi, visualizzazioni, click, conversioni, stato);
         this.id = id;
         this.budgetCentesimi = budgetCentesimi;
         this.visualizzazioni = visualizzazioni;

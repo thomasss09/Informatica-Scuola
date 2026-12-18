@@ -44,7 +44,7 @@ public class Stazione {
             CopiaCampagna copia = c.leggiStato();
 
             System.out.println("\nCampagna ID: " + copia.getId());
-            System.out.println("Budget: " + copia.getBudgetCentesimi() / 100.0 + " €");
+            System.out.println("Budget: " + copia.getBudgetCentesimi() / 100.0 + " euro");
             System.out.println("Visualizzazioni: " + copia.getVisualizzazioni());
             System.out.println("Click: " + copia.getClick());
             System.out.println("Conversioni: " + copia.getConversioni());
