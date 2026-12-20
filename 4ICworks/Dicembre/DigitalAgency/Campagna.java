@@ -9,18 +9,21 @@ public class Campagna {
     private long conversioni;
     private StatoCampagna stato;
     private ReentrantReadWriteLock lock = new ReentrantReadWriteLock(true);
- 
+
     public Campagna(int id, String nome, long budgetCentesimi, long visualizzazioni, long click, long conversioni,
             StatoCampagna stato) {
         this.id = id;
         this.nome = nome;
         this.budgetCentesimi = budgetCentesimi;
-        this.visualizzazioni = 0;
-        this.click = 0;
-        this.conversioni = 0;
-        this.stato = StatoCampagna.ATTIVA;
+        if (visualizzazioni < 0 || click < 0 || conversioni < 0
+                || conversioni > click || click > visualizzazioni) {
+            throw new IllegalArgumentException("Metriche campagna non valide");
+        }
+        this.visualizzazioni = visualizzazioni;
+        this.click = click;
+        this.conversioni = conversioni;
+        this.stato = stato;
     }
-    
 
     public CopiaCampagna leggiStato() { // read lock
 
@@ -31,8 +34,7 @@ public class Campagna {
         // comunque ad eseguire il codice nel finally assicurandomi come in questo caso
         // di fare un unlock per gli altri thread
         try {
-            return new CopiaCampagna(id, budgetCentesimi, visualizzazioni, click, conversioni, stato);
-
+            return new CopiaCampagna(id, nome, budgetCentesimi, visualizzazioni, click, conversioni, stato);
         } finally {
             lock.readLock().unlock();
         }
@@ -46,7 +48,7 @@ public class Campagna {
             if (stato != StatoCampagna.ATTIVA) {
                 throw new IllegalStateException("Campagna non attiva");
             }
-            if (n < 0 || n < click) {
+            if (n < 0) {
                 throw new IllegalArgumentException("numero visualizzazioni non valido");
             }
 
@@ -65,7 +67,7 @@ public class Campagna {
                 throw new IllegalStateException("Campagna non attiva");
             }
 
-            if (n < 0 || n > visualizzazioni) {
+            if (n < 0 || n > visualizzazioni - click) {
                 throw new IllegalArgumentException("numero click non valido");
             }
             this.click += n;
@@ -83,7 +85,7 @@ public class Campagna {
                 throw new IllegalStateException("Campagna non attiva");
             }
 
-            if (n < 0 || n < click) { // l'invariante del funnel ==> (0 ≤ conversioni ≤ click ≤ visualizzazioni)
+            if (n < 0 || n > click - conversioni) { // conversioni ≤ click ≤ visualizzazioni sarebbe il funnel
                 throw new IllegalArgumentException("numero conversioni non valido");
             }
             this.conversioni += n;
@@ -100,7 +102,7 @@ public class Campagna {
             if (stato != StatoCampagna.ATTIVA) {
                 throw new IllegalStateException("Campagna non attiva");
             }
-            if(x < 0){
+            if (x < 0) {
                 throw new IllegalArgumentException("importo negativo non disponibile");
             }
             if (this.budgetCentesimi >= 0) {
@@ -121,7 +123,7 @@ public class Campagna {
             if (stato != StatoCampagna.ATTIVA) {
                 throw new IllegalStateException("Campagna non attiva");
             }
-            if(x < 0){
+            if (x < 0) { // controllo che l'importo da ricaricare sia maggiore di 0
                 throw new IllegalArgumentException("importo negativo non disponibile");
             }
             this.budgetCentesimi += x;
@@ -135,7 +137,7 @@ public class Campagna {
         lock.writeLock().lock();
 
         try {
-            if (stato != StatoCampagna.ATTIVA) {
+            if (stato != StatoCampagna.ATTIVA) { // controllo che la campagna sia attiva
                 throw new IllegalStateException("Campagna non attiva");
             }
             this.stato = s;
@@ -203,5 +205,5 @@ public class Campagna {
     public void setLock(ReentrantReadWriteLock lock) {
         this.lock = lock;
     }
-    
+
 }

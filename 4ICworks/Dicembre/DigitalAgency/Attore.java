@@ -1,11 +1,10 @@
 import java.util.Random;
 
-public abstract class Attore extends Thread { 
+public abstract class Attore extends Thread {
     protected int id;
     protected Piattaforma piattaforma;
     protected RegistroOperazioni registro;
     protected Random random;
-    
 
     public Attore(int id, Piattaforma piattaforma, RegistroOperazioni registro) {
         this.id = id;
@@ -14,9 +13,9 @@ public abstract class Attore extends Thread {
         this.random = new Random();
     }
 
-    public void run(){
-        Campagna campagna = new Campagna(id, getName(), 10000, 1, 1, 1, StatoCampagna.ATTIVA);
-        if (campagna.getStato() == StatoCampagna.TERMINATA) {
+    public void run() {
+        Campagna campagna = piattaforma.random(random); // si fa dare dal metodo random una campagna a caso dalla lista
+        if (campagna == null || campagna.getStato() != StatoCampagna.ATTIVA) {
             return; // nessuna campagna disponibile su cui operare
         }
 

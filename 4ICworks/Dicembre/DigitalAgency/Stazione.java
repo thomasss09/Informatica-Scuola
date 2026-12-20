@@ -38,7 +38,7 @@ public class Stazione {
         System.out.println("Numero Responsabili Marketing: 15");
         System.out.println("Numero Account Manager: 40");
         System.out.println("\n========== STATISTICHE CAMPAGNE ==========");
-
+        // \n va a capo di una riga
         for (Campagna c : piattaforma.getCampagne()) {
 
             CopiaCampagna copia = c.leggiStato();

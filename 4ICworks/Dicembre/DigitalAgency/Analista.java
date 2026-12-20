@@ -10,7 +10,8 @@ public class Analista extends Attore {
     @Override
     protected void eseguiOperazione(Campagna c) {
 
-        long n = random.nextInt(10) + 1;
+        long n = random.nextInt(1000) + 1; // creo un numero random da 0 a 999 e aggiungo 1 per spostare questo range da
+                                           // 1 a 1000
 
         c.registraVisualizzazioni(n);
         c.registraClick(n);

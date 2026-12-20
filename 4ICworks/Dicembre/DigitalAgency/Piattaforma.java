@@ -12,8 +12,8 @@ public class Piattaforma {
         for (int i = 0; i < 50; i++) {
 
             long budget = (r.nextInt(15001) + 5000) * 100L;
-
-            temp.add(new Campagna(i + 1,"Campagna " + (i + 1),budget,0,0,0,StatoCampagna.ATTIVA));
+            // creo le campagne
+            temp.add(new Campagna(i + 1, "Campagna " + (i + 1), budget, 0, 0, 0, StatoCampagna.ATTIVA));
         }
 
         this.campagne = temp;
@@ -21,7 +21,8 @@ public class Piattaforma {
 
     public Campagna get(int Id) {
         for (Campagna c : campagne) { // for each che scorre la lista di campagne e se l'id della campagna è uguale a
-                                      // quello passato come parametro allora ritorna la campagna altrimenti ritorna null
+                                      // quello passato come parametro allora ritorna la campagna altrimenti ritorna
+                                      // null
             if (c.getId() == Id) {
                 return c;
             }

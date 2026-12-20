@@ -1,3 +1,3 @@
 public enum TipoOperazione {
-    SOSPESA , TERMINATA , ATTIVA; 
+    SOSPESA, TERMINATA, ATTIVA;
 }

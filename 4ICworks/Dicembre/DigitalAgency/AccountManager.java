@@ -1,6 +1,6 @@
 public class AccountManager extends Attore {
 
-    public AccountManager(int id, Piattaforma piattaforma,RegistroOperazioni registro) {
+    public AccountManager(int id, Piattaforma piattaforma, RegistroOperazioni registro) {
         super(id, piattaforma, registro);
     }
 
@@ -8,7 +8,6 @@ public class AccountManager extends Attore {
     protected void eseguiOperazione(Campagna c) {
 
         CopiaCampagna copia = c.leggiStato();
-
 
     }
 }

@@ -1,3 +1,3 @@
-public enum StatoCampagna { 
-    ATTIVA , SOSPESA , TERMINATA;
+public enum StatoCampagna {
+    ATTIVA, SOSPESA, TERMINATA;
 }

@@ -1,5 +1,5 @@
 import java.util.Random;
- 
+
 public class ResponsabileMarketing extends Attore {
     protected void eseguiOperazione(Campagna c) {
         try {
