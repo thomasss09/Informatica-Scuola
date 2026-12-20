@@ -25,7 +25,7 @@ public class Campagna {
         this.stato = stato;
     }
 
-    public CopiaCampagna leggiStato() { // read lock
+    public CopiaCampagna leggiStato() {
 
         lock.readLock().lock();
 
@@ -40,7 +40,7 @@ public class Campagna {
         }
     }
 
-    public void registraVisualizzazioni(long n) { // write lock
+    public void registraVisualizzazioni(long n) { 
 
         lock.writeLock().lock();
 
@@ -58,7 +58,7 @@ public class Campagna {
         }
     }
 
-    public void registraClick(long n) { // write lock
+    public void registraClick(long n) { 
 
         lock.writeLock().lock();
 
@@ -76,7 +76,7 @@ public class Campagna {
         }
     }
 
-    public void registraConversioni(long n) { // write lock
+    public void registraConversioni(long n) { 
 
         lock.writeLock().lock();
 
@@ -116,7 +116,7 @@ public class Campagna {
         }
     }
 
-    public void ricarica(int x) { // write lock
+    public void ricarica(int x) { 
         lock.writeLock().lock();
 
         try {

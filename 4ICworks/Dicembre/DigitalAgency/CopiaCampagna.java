@@ -5,10 +5,11 @@ public final class CopiaCampagna {
     private final long click;
     private final long conversioni;
     private final StatoCampagna stato;
+    private final String nome;
 
     public CopiaCampagna(int id, String nome, long budgetCentesimi, long visualizzazioni, long click, long conversioni,
             StatoCampagna stato) {
-
+        this.nome = nome;
         this.id = id;
         this.budgetCentesimi = budgetCentesimi;
         this.visualizzazioni = visualizzazioni;
@@ -20,11 +21,12 @@ public final class CopiaCampagna {
     public int getId() {
         return id;
     }
-
+    
     public long getBudgetCentesimi() {
         return budgetCentesimi;
     }
 
+    
     public long getVisualizzazioni() {
         return visualizzazioni;
     }
@@ -39,6 +41,10 @@ public final class CopiaCampagna {
 
     public StatoCampagna getStato() {
         return stato;
+    }
+
+    public String getNome() {
+        return nome;
     }
 
 }
