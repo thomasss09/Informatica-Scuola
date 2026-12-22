@@ -6,7 +6,7 @@ public class Main1 {
         System.out.println();
     }
     public static void main(String[] args) {
-        int[] arr = {12, 11, 13, 5, 6, 7};
+        int[] arr = {12, 11, 13, 45, 6, 7 , 200 , 345 , 3 ,4 ,55 ,2 ,1 ,5 ,67 ,78,89 ,98};
         System.out.println("Array originale:");
         printArray(arr);
 

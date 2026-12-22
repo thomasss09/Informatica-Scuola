@@ -22,7 +22,7 @@ public class BST<T extends Comparable<T>> {
             this.dato = dato;
             this.dx = dx;
         }
-
+        
         public NodoAlbero(NodoAlbero sx, T dato, NodoAlbero dx) {
             this.sx = sx;
             this.dato = dato;
