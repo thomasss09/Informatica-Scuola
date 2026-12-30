@@ -1,0 +1,36 @@
+Si scriva, utilizzando le librerie fornite, un programma in Java che:
+Prenda in ingresso un file .csv (la cui struttura è discussa più avanti) che rappresenta, in forma testuale, porzioni di albero genealogico di svariate persone;
+Modelli le informazioni lette da file utilizzando una struttura ad albero;
+Proponga un menu con indicato il nome dei capostipiti ed attenda, come input, l'indicazione di uno di questi per stampare la sua discendenza. Si stampino prima i figli, poi i nipoti, ecc.
+Il file csv (Comma Separated Value) è composto da una sequenza di righe, ognuna delle quali rispetta la seguente struttura:
+   Id,Nome,Cognome,DataDiNascita,DataDiMorte,NatoA,Genitore
+Il campo Id identifica univocamente un soggetto ed è utilizzato per collegare il legame di parentela; quando il valore di Genitore vale -1, la persona è un capostipite. Si dia per scontato che nel file .csv la riga di un genitore preceda sempre la riga dei figli: qualora sia incontrata una riga con un campo Genitore che riporta un genitore finora non trovato, lanciare una IllegalArgumentException.
+
+Un esempio di file potrebbe essere:                      in questo ordine ognuno sta sotto all'altro
+0,Mario,Rossi,2/7/1899,8/4/1966,Venezia,-1                  -1 è capostipite sarà la radice
+1,Giulia,Rossi,12/6/1923,30/12/1980,Padova,0                0 è genitore
+2,Francesco,Rossi,15/9/1925,1/5/1988,Padova,0               1 è figlio di 0
+3,Carlo,Verdi,5/3/1945,,Rovigo,1
+4,Andrea,Gialli,17/5/1980,,Milano,-1
+
+In questo file sono rappresentate 5 persone di cui:
+2 capostipiti (id 0 e 4);
+2 figli dell'id 0 (id 1 e 2);
+1 figlio dell'id 1, nipote di 0 (id 3);
+Il software legge il file, genera due alberi con radice corrispondente ai capostipiti, propone il menu che consente di stampare gli alberi dei due capostipiti. Ad esempio:
+
+0 - Mario Rossi
+4 - Andrea Gialli
+Chi vuoi stampare: __
+
+Se viene selezionato 0 il software stampa:
+Mario Rossi, data di nascita: 2/7/1899. Di Venezia. Data morte: 8/4/1966.
+Giulia Rossi, data di nascita: 12/6/1923. Di Padova. Data morte: 30/12/1980.
+Francesco Rossi, data di nascita: 15/9/1925. Di Padova. Data morte: 1/5/1988.
+Carlo Verdi, data di nascita: 5/3/1945. Di Rovigo. Vivente.
+
+Se desiderato e d'interesse, è possibile proporre una versione con interfaccia grafica GUI.
+
+Buon lavoro!
+
+(Sugg. Ogni capostipite deve avere il suo albero indipendente: utilizzare una struttura dinamica che li contenga tutti...)
