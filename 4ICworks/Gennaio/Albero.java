@@ -1,8 +1,7 @@
 
-import ListeConcatenate.Lista;
 import CodePile.Coda;
-
 import java.util.Iterator;
+import ListeConcatenate.Lista;
 
 /**
  * Questa classe rappresenta l'implementazione di un albero generico (numero
@@ -123,7 +122,7 @@ public class Albero<T> implements Iterable<T> {
         dell'albero e sfrutta l'iteratore della lista per la scansione.
          */
         public TreeIterator() {
-            Lista<T> cursor = Albero.this.esportaAlbero(Albero.this.bfsExtract);
+            Lista<T> cursor = Alberoo.this.esportaAlbero(Alberoo.this.bfsExtract);
             this.internal = cursor.iterator();
         }
 
@@ -169,7 +168,7 @@ public class Albero<T> implements Iterable<T> {
      *
      * @param original L'albero originale da copiare
      */
-    public Albero(Albero<T> original) {
+    public Albero(Alberoo<T> original) {
         this();
         if (original == null) throw new IllegalArgumentException("Albero originale non esistente");
         this.bfsExtract = original.bfsExtract;
