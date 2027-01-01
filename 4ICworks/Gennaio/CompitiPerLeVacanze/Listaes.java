@@ -2,7 +2,7 @@
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-class Lista<T> implements Iterable<T>{
+class Listaes<T> implements Iterable<T>{
     class Nodo {
         private final T data;
         private Nodo next;
@@ -97,6 +97,11 @@ class Lista<T> implements Iterable<T>{
         }
     }
 
+    public void Stampa(){
+        for (T e : this) {
+            System.out.println(e);
+        }
+    }
     @Override
     public Iterator<T> iterator() {
         return new Iterator<T>() {
@@ -117,4 +122,5 @@ class Lista<T> implements Iterable<T>{
             }
         };
     }
+    
 }

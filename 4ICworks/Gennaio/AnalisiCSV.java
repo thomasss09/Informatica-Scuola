@@ -1,9 +1,12 @@
 import java.io.*;
+import java.lang.classfile.instruction.SwitchCase;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
-// informazioni da un video "Java read CSV File";
+// informazioni prese da un video "Java read CSV File" per capire come usare come input il csv.
+
 public class AnalisiCSV {
     public static void main(String[] args) {
         Scanner SC = new Scanner(System.in);
@@ -27,42 +30,50 @@ public class AnalisiCSV {
             for (String idx : lista) {
                 System.out.println(idx);
             }
-            System.out.println("digita un numero di quelli a sinistra per vedere l'albero genealogico di questo capostipite");
+            System.out.println( "digita un numero di quelli a sinistra per vedere l'albero genealogico di questo capostipite");
             int numero = SC.nextInt();
-            System.out.println("number received successfully"); // ora devo stampare l'albero intero del nuemero che mi
-                                                                // chiede
+            // ora devo stampare l'albero intero del nuemero che mi dice
             SC.close();
 
             if (numero > lista.size() - 1) { // size è uguale a length
-                System.out.println("numero non valido ");
+                throw new IndexOutOfBoundsException("il numero da lei scelto non è presente nella lista ");
             }
             // inserisco il capostipite come radice del mio albero
             Albero<String> albero = new Albero<>();
             albero.inserisci(lista.get(numero), null);
+
             // in base all'ID vedo il figlio e tutto a destra vedo chi è il genitore
-            // controllare tutti gli ID e dividerli in 5 liste di adiacenza fatto ciò in
-            // base alla richiesta printo l'albero
-            int cont = -1;
-            reader.close();
+            // controllare tutti gli ID e con ricerca in bfs stampare nipoti e figli
+
+            reader.close(); // sono arrivato alla fine del csv allora chiudo reader e ne creo uno nuovo per ripartire dall'inizio
             reader = new BufferedReader(new FileReader(file));
-            line = reader.readLine();
-            String[] sp = line.split(",");
-            String primoSplit = sp[0].trim();
-            lista.clear();
-            while ((line=reader.readLine()) != null) {
-                String[] row = line.split(",");
-                String ultimoSplit = row[row.length - 1].trim();
-                cont++;
-                System.out.println(cont);
-                System.out.println("non sono entrato");
-                if (primoSplit.equals(ultimoSplit)) {
-                    primoSplit = row[0].trim();
-                    lista.add(line);
-                    System.out.println("sono entrato");
+            if (numero > 0) {
+                for (int i = 0; i < numero; i++) {
+                    reader.readLine();
                 }
             }
-            for (String idx : lista) {
-                System.out.println(idx);
+            line = reader.readLine();
+
+            while ((line = reader.readLine()) != null) {
+
+                String genitore = null;
+                String[] row = line.split(",");
+                String ultimoSplit = row[row.length - 1].trim();
+
+                for (String str : albero.esportaAlbero(true)) {
+                    String primoSplit = str.split(",")[0];
+                    if (primoSplit.equals(ultimoSplit)) {
+                        genitore = str;
+                        break;
+                    }
+                }
+                if (genitore != null) {
+                    albero.inserisci(line, genitore, true);
+                }
+            }
+
+            for (String r : albero.esportaAlbero(true)) {
+                System.out.println(r);
             }
 
         } catch (Exception e) {
